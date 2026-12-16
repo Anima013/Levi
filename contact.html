@@ -74,11 +74,10 @@
                 </p>
             </div>
 
-            <form class="contact-form">
-                <input type="text" placeholder="Your Name" required>
-                <input type="email" placeholder="Your Email" required>
-                <textarea placeholder="Your Message" rows="6"></textarea>
-                <button type="submit">Send Message</button>
+            <form class="contact-form" novalidate>
+                <input type="text" name="name" placeholder="Your Name" required>
+                <input type="email" name="email" placeholder="Your Email" required>
+                <textarea name="message" placeholder="Your Message" rows="6"></textarea>                <button type="submit">Send Message</button>
             </form>
         </div>
     </main>
@@ -166,6 +165,6 @@
         </section>
     </footer>
     
-    <script src="assets/js/main.js"></script>
+    <script type="module" src="assets/js/main.js"></script>
 </body>
 </html>
