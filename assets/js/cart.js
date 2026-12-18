@@ -1,5 +1,6 @@
 import { parseCart, calcCartTotal, changeQuantity, removeItem } from './utils.js';
 
+// Cart კლასი
 export default class Cart {
   static STORAGE_KEY = 'levis-cart';
 
@@ -67,6 +68,7 @@ export default class Cart {
   }
 }
 
+// ქმნის ბეჯს და გვერდზე პანელს. აკავშირებს ივენთებს
 export function initCartUI(cart) {
   const cartLink = document.querySelector('.nav-icons a');
   if (!cartLink) return;

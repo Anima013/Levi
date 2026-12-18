@@ -1,5 +1,6 @@
 import { getCookie, setCookie } from './storage.js';
 
+// პრომო ბანერი ყველა გვერდზე
 export function initPromoBanner() {
   const banner = document.querySelector('.sign-up-promo');
   const closeButton = document.querySelector('.sign-up-promo .fa-xmark');
@@ -16,6 +17,7 @@ export function initPromoBanner() {
   });
 }
 
+// ჰედერი იმალება ქვემოთ სქროლისას და ჩნდება ზემოთ სქროლისას ყველა გვერდზე
 export function initHeaderScroll() {
   const header = document.querySelector('header');
   if (!header) return;
@@ -35,6 +37,7 @@ export function initHeaderScroll() {
   });
 }
 
+// მობილურზე ბურგერ მენიუს გახსნა და დახურვა ყველა გვერდზე
 export function initHamburger() {
   const hamburger = document.querySelector('.hamburger');
   const menu = document.querySelector('.menu');
@@ -45,6 +48,7 @@ export function initHamburger() {
   });
 }
 
+// შეტყობინება newsletter, contact, რეგისტრაცია
 export function showMessage(element, text, isError = false) {
   let message = element.nextElementSibling;
 

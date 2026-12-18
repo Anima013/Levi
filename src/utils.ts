@@ -1,6 +1,7 @@
 export type Gender = 'women' | 'men' | 'kids';
 export type Size = 'XXS' | 'XS' | 'S' | 'M' | 'L' | 'XL' | 'XXL';
 
+// პროდუქტის ობიექტის ველები
 export interface ProductData {
   id: number;
   name: string;
@@ -14,6 +15,7 @@ export interface ProductData {
   addedAt: string;
 }
 
+// მონიშნული ფილტრის ობიექტი
 export interface Filters {
   genders: string[];
   categories: string[];
@@ -22,6 +24,7 @@ export interface Filters {
   search: string;
 }
 
+// კალათის ერთი ნივთი
 export interface CartItem {
   id: number;
   name: string;
@@ -29,6 +32,7 @@ export interface CartItem {
   qty: number;
 }
 
+// სორტირების ოფციები
 export enum SortOption {
   Popular = 'popular',
   Newest = 'newest',
@@ -36,10 +40,12 @@ export enum SortOption {
   PriceHigh = 'price-high',
 }
 
+// ფასი ფასდაკლების შემდეგ
 export function getFinalPrice(price: number, salePercent: number): number {
   return Math.round(price * (100 - salePercent)) / 100;
 }
 
+// პროდუქტების გაფილტვრა
 export function filterProducts(products: ProductData[], filters: Filters): ProductData[] {
   const search = filters.search.trim().toLowerCase();
 
@@ -66,6 +72,7 @@ export function filterProducts(products: ProductData[], filters: Filters): Produ
   });
 }
 
+// პროდუქტების სორტირება
 export function sortProducts<T extends ProductData>(products: T[], option: string): T[] {
   const copy = [...products];
 
@@ -85,12 +92,14 @@ export function sortProducts<T extends ProductData>(products: T[], option: strin
   }
 }
 
+// მეილის ვალიდურობის შემოწმება
 export function isValidEmail(email: string): boolean {
   const at = email.indexOf('@');
   const dot = email.lastIndexOf('.');
   return at > 0 && dot > at + 1 && dot < email.length - 1 && !email.includes(' ');
 }
 
+// სარეგისტრაციო ველების შემოწმება
 export function validateRegistration(name: string, email: string, password: string): string[] {
   const errors: string[] = [];
   if (name.trim().length < 3) {
@@ -105,6 +114,7 @@ export function validateRegistration(name: string, email: string, password: stri
   return errors;
 }
 
+// კალათის ჯამის გამოთვლა
 export function calcCartTotal(items: CartItem[]): number {
   let total = 0;
   for (const item of items) {
@@ -113,16 +123,19 @@ export function calcCartTotal(items: CartItem[]): number {
   return Math.round(total * 100) / 100;
 }
 
+// რაოდენობის შეცვლა
 export function changeQuantity(items: CartItem[], id: number, change: number): CartItem[] {
   return items
     .map((item) => (item.id === id ? { ...item, qty: item.qty + change } : item))
     .filter((item) => item.qty > 0);
 }
 
+// პროდუქტის წაშლა
 export function removeItem(items: CartItem[], id: number): CartItem[] {
   return items.filter((item) => item.id !== id);
 }
 
+// კალათის პარსირება
 export function parseCart(json: string | null): CartItem[] {
   if (json === null) {
     return [];

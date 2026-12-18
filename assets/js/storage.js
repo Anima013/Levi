@@ -1,3 +1,4 @@
+// Cookie პრომო ბანერისთვის
 export function setCookie(name, value, maxAgeSeconds) {
   document.cookie = `${name}=${encodeURIComponent(value)}; max-age=${maxAgeSeconds}; path=/; SameSite=Lax`;
 }
@@ -13,8 +14,9 @@ export function getCookie(name) {
   return null;
 }
 
+// ობიექტის (მომხმარებლის სახელის და მეილის) შენახვა local storage-ში
 export function saveToStorage(key, value) {
-  localStorage.setItem(key, JSON.stringify(value));
+  localStorage.setItem(key, JSON.stringify(value)); // ტექსტად ქცევა
 }
 
 export function loadFromStorage(key) {

@@ -1,5 +1,6 @@
 import { filterProducts, sortProducts, getFinalPrice } from './utils.js';
 
+// პროდუქტის კლასი
 export class Product {
   constructor(data) {
     Object.assign(this, data);
@@ -9,6 +10,7 @@ export class Product {
     return this.price;
   }
 
+  // ქმნის ბარათის <div>-ს
   createCard() {
     const card = document.createElement('div');
     card.className = 'prod-card';
@@ -24,6 +26,7 @@ export class Product {
   }
 }
 
+// ფასდაკლებული პროდუქტის კლასი
 export class SaleProduct extends Product {
   get finalPrice() {
     return getFinalPrice(this.price, this.salePercent);
@@ -41,8 +44,10 @@ export class SaleProduct extends Product {
   }
 }
 
+// json-დან მიღებულ ობიექტს აქცევს კლასის ობიექტად
 const toProduct = (data) => (data.salePercent > 0 ? new SaleProduct(data) : new Product(data));
 
+// პროდუქტის ჩატვირთვა
 export async function loadProducts() {
   const response = await fetch('assets/data/products.json');
 
@@ -54,6 +59,7 @@ export async function loadProducts() {
   return data.map(toProduct);
 }
 
+// პოულობს ელემენტებს, ტვირთავს პროდუქტებს და ივენთებს აკავშირებს
 export async function initCatalog(cart) {
   const grid = document.querySelector('.products-grid');
   if (!grid) return;
@@ -85,6 +91,7 @@ export async function initCatalog(cart) {
     return Array.from(checked).map((input) => input.value);
   }
 
+  // ფილტრებისან ქმნის selected ობიექტს, ფილტრავს, ასორტირებს, grid-ს ასუფთავებს და სვამს ბარათებს
   function render() {
     const selected = {
       genders: getCheckedValues('gender'),

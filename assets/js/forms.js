@@ -2,6 +2,7 @@ import { isValidEmail, validateRegistration } from './utils.js';
 import { saveToStorage, loadFromStorage } from './storage.js';
 import { showMessage } from './ui.js';
 
+// ამოწმებს მეილს, აჩვენებს მადლობას ან შეცდომას
 export function initNewsletter() {
   const box = document.querySelector('.newsletter-form');
   if (!box) return;
@@ -22,6 +23,7 @@ export function initNewsletter() {
   });
 }
 
+// ინახავს ეწრილის დრაფს, ამოწმებს ველებს და აგზავნის
 export function initContactForm() {
   const form = document.querySelector('.contact-form');
   if (!form) return;
@@ -48,6 +50,7 @@ export function initContactForm() {
   });
 }
 
+// ამოწმებს ველებს, ინახავს მომხმარებელს და ესალმება
 export function initRegistration() {
   const form = document.querySelector('.registration-form');
   if (!form) return;
