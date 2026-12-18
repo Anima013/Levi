@@ -1266,3 +1266,41 @@ footer {
         display: flex;
     }
 }
+
+.cart-panel ul {
+    list-style: none;
+    padding-left: 0;
+}
+
+.cart-item {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    padding: 10px 0;
+    border-bottom: 1px solid #eee;
+}
+
+.cart-item-controls {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.cart-item-controls button {
+    width: 26px;
+    height: 26px;
+    border: 1px solid var(--text-black);
+    border-radius: 50%;
+    background: transparent;
+    cursor: pointer;
+}
+
+.cart-item-controls button:hover {
+    background: var(--text-black);
+    color: var(--text-white);
+}
+
+.cart-item-price {
+    margin-left: auto;
+    font-weight: 600;
+}

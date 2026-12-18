@@ -1,4 +1,4 @@
-import { parseCart, calcCartTotal } from './utils.js';
+import { parseCart, calcCartTotal, changeQuantity, removeItem } from './utils.js';
 
 export default class Cart {
   static STORAGE_KEY = 'levis-cart';
@@ -37,6 +37,21 @@ export default class Cart {
     this.#save();
   }
 
+  increase(id) {
+    this.#items = changeQuantity(this.#items, id, 1);
+    this.#save();
+  }
+
+  decrease(id) {
+    this.#items = changeQuantity(this.#items, id, -1);
+    this.#save();
+  }
+
+  remove(id) {
+    this.#items = removeItem(this.#items, id);
+    this.#save();
+  }
+
   clear() {
     this.#items = [];
     this.#save();
@@ -72,7 +87,19 @@ export function initCartUI(cart) {
     }
 
     const rows = cart.items
-      .map((item) => `<li>${item.name} × ${item.qty} — $${item.price * item.qty}</li>`)
+      .map(
+        (item) => `
+        <li class="cart-item">
+          <span class="cart-item-name">${item.name}</span>
+          <span class="cart-item-controls">
+            <button data-action="decrease" data-id="${item.id}">−</button>
+            <span>${item.qty}</span>
+            <button data-action="increase" data-id="${item.id}">+</button>
+            <span class="cart-item-price">$${item.price * item.qty}</span>
+            <button data-action="remove" data-id="${item.id}">✕</button>
+          </span>
+        </li>`
+      )
       .join('');
 
     panel.innerHTML = `
@@ -95,10 +122,43 @@ export function initCartUI(cart) {
   });
 
   panel.addEventListener('click', (event) => {
-    if (event.target.matches('.cart-clear')) {
+    const button = event.target;
+
+    if (button.matches('.cart-clear')) {
       cart.clear();
+      return;
+    }
+
+    const id = Number(button.dataset.id);
+
+    switch (button.dataset.action) {
+      case 'increase':
+        cart.increase(id);
+        break;
+      case 'decrease':
+        cart.decrease(id);
+        break;
+      case 'remove':
+        cart.remove(id);
+        break;
     }
   });
+
+  document.addEventListener('keydown', (event) => {
+    if (event.key === 'Escape') {
+      panel.hidden = true;
+    }
+  });
+
+  document.addEventListener(
+    'click',
+    (event) => {
+      if (!panel.contains(event.target) && !cartLink.contains(event.target)) {
+        panel.hidden = true;
+      }
+    },
+    true
+  );
 
   window.addEventListener('storage', (event) => {
     if (event.key === Cart.STORAGE_KEY) {

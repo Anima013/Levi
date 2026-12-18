@@ -70,6 +70,14 @@ export function calcCartTotal(items) {
     }
     return Math.round(total * 100) / 100;
 }
+export function changeQuantity(items, id, change) {
+    return items
+        .map((item) => (item.id === id ? { ...item, qty: item.qty + change } : item))
+        .filter((item) => item.qty > 0);
+}
+export function removeItem(items, id) {
+    return items.filter((item) => item.id !== id);
+}
 export function parseCart(json) {
     if (json === null) {
         return [];

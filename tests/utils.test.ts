@@ -6,6 +6,8 @@ import {
   validateRegistration,
   calcCartTotal,
   parseCart,
+  changeQuantity,
+  removeItem,
   SortOption,
   ProductData,
   Filters,
@@ -156,5 +158,35 @@ describe('parseCart', () => {
 
   test('reads a saved cart', () => {
     expect(parseCart('[{"id":1,"name":"A","price":10,"qty":1}]')).toHaveLength(1);
+  });
+});
+
+describe('changeQuantity', () => {
+  const items = [
+    { id: 1, name: 'A', price: 10, qty: 2 },
+    { id: 2, name: 'B', price: 5, qty: 1 },
+  ];
+
+  test('increases the quantity', () => {
+    expect(changeQuantity(items, 1, 1)[0].qty).toBe(3);
+  });
+
+  test('removes the item when the quantity becomes 0', () => {
+    expect(changeQuantity(items, 2, -1).map((item) => item.id)).toEqual([1]);
+  });
+
+  test('does not change the original array', () => {
+    changeQuantity(items, 1, 1);
+    expect(items[0].qty).toBe(2);
+  });
+});
+
+describe('removeItem', () => {
+  test('removes the item with the given id', () => {
+    const items = [
+      { id: 1, name: 'A', price: 10, qty: 2 },
+      { id: 2, name: 'B', price: 5, qty: 1 },
+    ];
+    expect(removeItem(items, 1).map((item) => item.id)).toEqual([2]);
   });
 });

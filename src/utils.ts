@@ -113,6 +113,16 @@ export function calcCartTotal(items: CartItem[]): number {
   return Math.round(total * 100) / 100;
 }
 
+export function changeQuantity(items: CartItem[], id: number, change: number): CartItem[] {
+  return items
+    .map((item) => (item.id === id ? { ...item, qty: item.qty + change } : item))
+    .filter((item) => item.qty > 0);
+}
+
+export function removeItem(items: CartItem[], id: number): CartItem[] {
+  return items.filter((item) => item.id !== id);
+}
+
 export function parseCart(json: string | null): CartItem[] {
   if (json === null) {
     return [];

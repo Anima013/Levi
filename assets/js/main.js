@@ -1,5 +1,5 @@
 import { initPromoBanner, initHeaderScroll, initHamburger } from './ui.js';
-import Cart, { initCartUI } from './cart.js'; // default + named import
+import Cart, { initCartUI } from './cart.js';
 import { initCatalog } from './products.js';
 import { initNewsletter, initContactForm, initRegistration } from './forms.js';
 
