@@ -80,24 +80,22 @@
 
                     <h4>Gender</h4>
 
-                    <label><input type="checkbox" checked>Women</label>
-                    <label><input type="checkbox">Men</label>
-                    <label><input type="checkbox">Kids</label>
-                    <label><input type="checkbox">Offers</label>
-
+                    <label><input type="checkbox" name="gender" value="women" checked>Women</label>
+                    <label><input type="checkbox" name="gender" value="men">Men</label>
+                    <label><input type="checkbox" name="gender" value="kids">Kids</label>
+                    <label><input type="checkbox" id="offers">Offers</label>
                 </div>
 
                 <div class="filter-group">
 
                     <h4>Category</h4>
 
-                    <label><input type="checkbox">T-Shirts</label>
-                    <label><input type="checkbox">Shorts</label>
-                    <label><input type="checkbox">Outwear</label>
-                    <label><input type="checkbox">Shirts</label>
-                    <label><input type="checkbox">Jeans</label>
-                    <label><input type="checkbox">Accessories</label>
-
+                    <label><input type="checkbox" name="category" value="T-Shirts">T-Shirts</label>
+                    <label><input type="checkbox" name="category" value="Shorts">Shorts</label>
+                    <label><input type="checkbox" name="category" value="Outwear">Outwear</label>
+                    <label><input type="checkbox" name="category" value="Shirts">Shirts</label>
+                    <label><input type="checkbox" name="category" value="Jeans">Jeans</label>
+                    <label><input type="checkbox" name="category" value="Accessories">Accessories</label>
                 </div>
 
                 <div class="filter-group">
@@ -107,37 +105,37 @@
                     <div class="sizes">
 
                         <label class="size-option">
-                            <input type="checkbox">
+                            <input type="checkbox" name="size" value="XXS">
                             <span>XXS</span>
                         </label>
 
                         <label class="size-option">
-                            <input type="checkbox">
+                            <input type="checkbox" name="size" value="XS">
                             <span>XS</span>
                         </label>
 
                         <label class="size-option">
-                            <input type="checkbox">
+                            <input type="checkbox" name="size" value="S">
                             <span>S</span>
                         </label>
                         
                         <label class="size-option">
-                            <input type="checkbox">
+                            <input type="checkbox" name="size" value="M">
                             <span>M</span>
                         </label>
                         
                         <label class="size-option">
-                            <input type="checkbox">
+                            <input type="checkbox" name="size" value="L">
                             <span>L</span>
                         </label>
                         
                         <label class="size-option">
-                            <input type="checkbox">
+                            <input type="checkbox" name="size" value="XL">
                             <span>XL</span>
                         </label>
                         
                         <label class="size-option">
-                            <input type="checkbox">
+                            <input type="checkbox" name="size" value="XXL">
                             <span>XXL</span>
                         </label>
 
@@ -158,16 +156,16 @@
                     <button class="mobile-filter-button">Filters</button>
 
                     <div class="products-bar">
-                        <p>Showing 1-12 of 100 Products</p>
+                        <p class="products-count">Lodaing products...</p>
 
                         <div class="sort-box">
                             Sort by:
-                            <select>
-                                <option>Most Popular</option>
-                                <option>Newest</option>
-                                <option>Price: Low to High</option>
-                                <option>Price: High to Low</option>
-                            </select>
+                            <select id="sort-select">
+                                <option value="popular">Most Popular</option>
+                                <option value="newest">Newest</option>
+                                <option value="price-low">Price: Low to High</option>
+                                <option value="price-high">Price: High to Low</option>
+                            </select>                        
                         </div>
 
                     </div>
@@ -175,105 +173,6 @@
                 </div>
 
                 <div class="products-grid">
-
-                    <div class="prod-card">
-
-                        <a href="#">
-                            <img src="assets/styles/images/Frame 32.jpg" alt="Levi's 501 Curve">
-                            <p class="prod-name">Levi's 501 Curve</p>
-                            <p class="prod-price">$240</p>
-                        </a>
-
-                    </div>
-
-                    <div class="prod-card">
-                        <a href="#">
-                            <img src="assets/styles/images/Frame 33.jpg" alt="Levi's 501 Curve">
-                            <p class="prod-name">Levi's 501 Curve</p>
-                            <p class="prod-price">$240</p>
-                        </a>
-                    </div>
-
-                    <div class="prod-card">
-                        <a href="#">
-                            <img src="assets/styles/images/Frame 34.jpg" alt="Levi's 501 Curve">
-                            <p class="prod-name">Levi's 501 Curve</p>
-                            <p class="prod-price">$240</p>
-                        </a>
-                    </div>
-
-                    <div class="prod-card">
-                        <a href="#">
-                            <img src="assets/styles/images/Frame 38.jpg" alt="Levi's 501 Curve">
-                            <p class="prod-name">Levi's 501 Curve</p>
-                            <p class="prod-price">$240</p>
-                        </a>
-                    </div>
-
-                    <div class="prod-card">
-                        <a href="#">
-                            <img src="assets/styles/images/Frame 32.jpg" alt="Levi's 501 Curve">
-                            <p class="prod-name">Levi's 501 Curve</p>
-                            <p class="prod-price">$240</p>
-                        </a>
-                    </div>
-
-                    <div class="prod-card">
-                        <a href="#">
-                            <img src="assets/styles/images/Frame 38.jpg" alt="Levi's 501 Curve">
-                            <p class="prod-name">Levi's 501 Curve</p>
-                            <p class="prod-price">$240</p>                        
-                        </a>
-                    </div>
-
-                    <div class="prod-card">
-                        <a href="#">
-                            <img src="assets/styles/images/Frame 34.jpg" alt="Levi's 501 Curve">
-                            <p class="prod-name">Levi's 501 Curve</p>
-                            <p class="prod-price">$240</p>
-                        </a>
-                    </div>
-
-                    <div class="prod-card">
-                        <a href="#">
-                            <img src="assets/styles/images/Frame 38.jpg" alt="Levi's 501 Curve">
-                            <p class="prod-name">Levi's 501 Curve</p>
-                            <p class="prod-price">$240</p>
-                        </a>
-                    </div>
-
-                    <div class="prod-card">
-                        <a href="#">
-                            <img src="assets/styles/images/Frame 32.jpg" alt="Levi's 501 Curve">
-                            <p class="prod-name">Levi's 501 Curve</p>
-                            <p class="prod-price">$240</p>
-                        </a>
-                    </div>
-
-                    <div class="prod-card">
-                        <a href="#">
-                            <img src="assets/styles/images/Frame 32.jpg" alt="Levi's 501 Curve">
-                            <p class="prod-name">Levi's 501 Curve</p>
-                            <p class="prod-price">$240</p>
-                        </a>
-                    </div>
-
-                    <div class="prod-card">
-                        <a href="#">
-                            <img src="assets/styles/images/Frame 32.jpg" alt="Levi's 501 Curve">
-                            <p class="prod-name">Levi's 501 Curve</p>
-                            <p class="prod-price">$240</p>
-                        </a>
-                    </div>
-
-                    <div class="prod-card">
-                        <a href="#">
-                            <img src="assets/styles/images/Frame 32.jpg" alt="Levi's 501 Curve">
-                            <p class="prod-name">Levi's 501 Curve</p>
-                            <p class="prod-price">$240</p>
-                        </a>
-                    </div>
-
                 </div>
 
                 <div class="pages">
@@ -395,6 +294,6 @@
 
     </footer>
 
-    <script src="assets/js/main.js"></script>
+    <script type="module" src="assets/js/main.js"></script>
 </body>
 </html>

@@ -1,0 +1,14 @@
+[
+  { "id": 1, "name": "Levi's 501 Curve", "price": 240, "image": "assets/styles/images/Frame 32.jpg", "category": "Jeans", "gender": "women", "sizes": ["XS", "S", "M", "L"], "salePercent": 0, "popularity": 95, "addedAt": "2026-09-01" },
+  { "id": 2, "name": "Levi's 728 Wide Leg", "price": 220, "image": "assets/styles/images/Frame 33.jpg", "category": "Jeans", "gender": "women", "sizes": ["S", "M", "L", "XL"], "salePercent": 20, "popularity": 88, "addedAt": "2026-10-12" },
+  { "id": 3, "name": "Levi's 501 Original", "price": 260, "image": "assets/styles/images/Frame 34.jpg", "category": "Jeans", "gender": "women", "sizes": ["XXS", "XS", "S", "M"], "salePercent": 0, "popularity": 99, "addedAt": "2026-06-20" },
+  { "id": 4, "name": "Levi's Baggy Barrel", "price": 210, "image": "assets/styles/images/Frame 38.jpg", "category": "Jeans", "gender": "women", "sizes": ["M", "L", "XL", "XXL"], "salePercent": 15, "popularity": 80, "addedAt": "2026-11-02" },
+  { "id": 5, "name": "Ribcage Straight Ankle", "price": 230, "image": "assets/styles/images/Frame 32.jpg", "category": "Jeans", "gender": "women", "sizes": ["XS", "S", "M"], "salePercent": 0, "popularity": 76, "addedAt": "2026-08-15" },
+  { "id": 6, "name": "Original Trucker Jacket", "price": 180, "image": "assets/styles/images/Frame 33.jpg", "category": "Outwear", "gender": "women", "sizes": ["S", "M", "L"], "salePercent": 0, "popularity": 70, "addedAt": "2026-07-03" },
+  { "id": 7, "name": "80s Mom Shorts", "price": 90, "image": "assets/styles/images/Frame 34.jpg", "category": "Shorts", "gender": "women", "sizes": ["XXS", "XS", "S"], "salePercent": 30, "popularity": 65, "addedAt": "2026-05-28" },
+  { "id": 8, "name": "Essential Logo Tee", "price": 45, "image": "assets/styles/images/Frame 38.jpg", "category": "T-Shirts", "gender": "women", "sizes": ["XS", "S", "M", "L", "XL"], "salePercent": 0, "popularity": 84, "addedAt": "2026-10-30" },
+  { "id": 9, "name": "Western Denim Shirt", "price": 120, "image": "assets/styles/images/Frame 32.jpg", "category": "Shirts", "gender": "men", "sizes": ["M", "L", "XL"], "salePercent": 0, "popularity": 60, "addedAt": "2026-09-18" },
+  { "id": 10, "name": "Classic Leather Belt", "price": 55, "image": "assets/styles/images/Frame 33.jpg", "category": "Accessories", "gender": "men", "sizes": ["M", "L"], "salePercent": 10, "popularity": 55, "addedAt": "2026-04-11" },
+  { "id": 11, "name": "Sherpa Trucker Jacket", "price": 250, "image": "assets/styles/images/Frame 34.jpg", "category": "Outwear", "gender": "men", "sizes": ["L", "XL", "XXL"], "salePercent": 10, "popularity": 72, "addedAt": "2026-11-20" },
+  { "id": 12, "name": "Kids Graphic Tee", "price": 30, "image": "assets/styles/images/Frame 38.jpg", "category": "T-Shirts", "gender": "kids", "sizes": ["XXS", "XS"], "salePercent": 0, "popularity": 50, "addedAt": "2026-08-01" }
+]

@@ -1175,3 +1175,132 @@ footer {
     background: #D6000E;
     color: white;
 }
+
+
+.nav-icons a {
+    position: relative;
+}
+
+.cart-count {
+    position: absolute;
+    top: -8px;
+    right: -10px;
+    min-width: 18px;
+    height: 18px;
+    padding: 0 4px;
+    border-radius: 9px;
+    background: var(--main-red);
+    color: var(--text-white);
+    font-size: 11px;
+    line-height: 18px;
+    text-align: center;
+}
+
+.cart-panel {
+    position: fixed;
+    top: 90px;
+    right: 20px;
+    z-index: 200;
+    width: 300px;
+    max-width: calc(100% - 40px);
+    padding: 20px;
+    border-radius: 12px;
+    background: var(--text-white);
+    box-shadow: 0 8px 30px rgba(0, 0, 0, 0.15);
+}
+
+.cart-panel ul {
+    margin: 12px 0;
+    padding-left: 18px;
+}
+
+.cart-total {
+    font-weight: 700;
+    margin-bottom: 12px;
+}
+
+.cart-count[hidden],
+.cart-panel[hidden] {
+    display: none;
+}
+
+.add-to-cart,
+.cart-clear {
+    margin-top: 10px;
+    padding: 8px 16px;
+    border: 1px solid var(--text-black);
+    border-radius: 50px;
+    background: transparent;
+    font-family: inherit;
+    cursor: pointer;
+}
+
+.add-to-cart:hover,
+.cart-clear:hover {
+    background: var(--text-black);
+    color: var(--text-white);
+}
+
+.old-price {
+    margin-left: 6px;
+    color: gray;
+    font-weight: 400;
+}
+
+.sale-badge {
+    margin-left: 6px;
+    color: var(--main-red);
+}
+
+.form-message {
+    margin-top: 10px;
+    color: green;
+}
+
+.form-message.error {
+    color: var(--main-red);
+}
+
+@media (max-width: 480px) {
+    .filters.show {
+        display: flex;
+    }
+}
+
+.cart-panel ul {
+    list-style: none;
+    padding-left: 0;
+}
+
+.cart-item {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    padding: 10px 0;
+    border-bottom: 1px solid #eee;
+}
+
+.cart-item-controls {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.cart-item-controls button {
+    width: 26px;
+    height: 26px;
+    border: 1px solid var(--text-black);
+    border-radius: 50%;
+    background: transparent;
+    cursor: pointer;
+}
+
+.cart-item-controls button:hover {
+    background: var(--text-black);
+    color: var(--text-white);
+}
+
+.cart-item-price {
+    margin-left: auto;
+    font-weight: 600;
+}
